@@ -4,7 +4,13 @@ const userInput = document.getElementById("userInput");
 const micBtn = document.getElementById("micBtn");
 
 // ⚠️ Demo only — move to backend in production
-const apiKey = process.env.GROQ_API_KEY || "";
+let apiKey = "";
+try {
+  // Parcel will replace this at build time
+  apiKey = process.env.GROQ_API_KEY || "";
+} catch (e) {
+  console.warn("process is not defined. You must run this using a bundler like Parcel (npm start).");
+}
 const aiURL = "https://api.groq.com/openai/v1/chat/completions";
 const aiModel = "llama-3.3-70b-versatile";
 
